@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Калькулятор мягких окон — заказ и схемы</title>
+<meta name="description" content="Расчёт мягких ПВХ-окон: заказ, схемы, смета, печать А5, история, склад и план продаж">
+<meta name="theme-color" content="#0F766E">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Мягкие окна">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="icon-192.png" type="image/png" sizes="192x192">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="stylesheet" href="styles.css?v=26">
+</head>
+<body>
+
+<header class="top no-print">
+  <div class="brand">
+    <span class="logo">
+      <svg width="18" height="18" viewBox="0 0 20 20" fill="none"><rect x="2.5" y="2.5" width="15" height="15" rx="2.5" stroke="#fff" stroke-width="1.8"/><path d="M2.5 12.5h15" stroke="#fff" stroke-width="1.4" stroke-dasharray="2 2"/><circle cx="6" cy="5.8" r="1.1" fill="#fff"/><circle cx="10" cy="5.8" r="1.1" fill="#fff"/><circle cx="14" cy="5.8" r="1.1" fill="#fff"/></svg>
+    </span>
+    <span class="brand-name">Калькулятор мягких окон</span> <small>заказ · схемы · печать</small>
+    <button class="brand-ico" id="backupBtn" type="button" title="Данные и приложение: резервная копия, установка на устройство" aria-label="Данные и приложение">
+      <svg width="15" height="15" viewBox="0 0 20 20" fill="none"><path d="M10 3v9m0 0-3.2-3.2M10 12l3.2-3.2" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><path d="M3.5 13.5v1.2c0 1 .8 1.8 1.8 1.8h9.4c1 0 1.8-.8 1.8-1.8v-1.2" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+    </button>
+  </div>
+  <div class="sp"></div>
+  <nav class="top-nav" aria-label="Разделы">
+  <button class="btn" id="historyBtn" type="button" title="Заказы, отправленные в работу">
+    <svg width="15" height="15" viewBox="0 0 20 20" fill="none"><path d="M3.5 10a6.5 6.5 0 1 0 1.9-4.6M3.5 4v3.2h3.2" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><path d="M10 6.5V10l2.4 1.6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    <span class="btn-t" data-mshort="История">История заказов</span> <span class="h-badge" id="historyCount" hidden></span>
+  </button>
+  <button class="btn" id="stockBtn" type="button" title="Склад комплектующих: приходы, списания по заказам, остатки">
+    <svg width="15" height="15" viewBox="0 0 20 20" fill="none"><path d="M3.5 6.6 10 3.2l6.5 3.4v6.8L10 16.8l-6.5-3.4V6.6Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M3.5 6.6 10 10l6.5-3.4M10 10v6.8" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg>
+    <span class="btn-t">Склад</span> <span class="h-badge warn" id="stockAlert" hidden></span>
+  </button>
+  <button class="btn" id="reportBtn" type="button" title="Отчёт по складу и заказам: сальдо, остаток товара на сумму, продажи, расходы, прибыль, оборот">
+    <svg width="15" height="15" viewBox="0 0 20 20" fill="none"><path d="M4 16.5v-6M8 16.5v-10M12 16.5v-8M16 16.5v-12" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><path d="M2.6 16.5h14.8" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+    <span class="btn-t">Отчёт</span>
+  </button>
+  <button class="btn" id="pricesBtn" type="button" title="Цены и ставки: плёнка, комплектующие, работа, упаковка, налоги">
+    <svg width="15" height="15" viewBox="0 0 20 20" fill="none"><path d="M3.4 9.2V4.1c0-.4.3-.7.7-.7h5.1c.2 0 .4.1.5.2l7 7c.3.3.3.7 0 1l-5.1 5.1c-.3.3-.7.3-1 0l-7-7a.7.7 0 0 1-.2-.5Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><circle cx="7.1" cy="7.1" r="1.1" fill="currentColor"/></svg>
+    <span class="btn-t" data-mshort="Цены">Цены и ставки</span>
+  </button>
+  <button class="btn" id="planBtn" type="button" title="План продаж: желаемая прибыль, аренда, доставка, прочие расходы">
+    <svg width="15" height="15" viewBox="0 0 20 20" fill="none"><path d="M3 15.5 7.6 10.9l3.2 2.7L17 6.5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><path d="M12.6 6.5H17v4.4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    <span class="btn-t" data-mshort="План">План продаж</span>
+  </button>
+  <button class="btn primary" id="printAll" type="button">
+    <svg width="15" height="15" viewBox="0 0 20 20" fill="none"><path d="M5 7V3.5h10V7M5 14H3.5v-7h13v7H15" stroke="#fff" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><rect x="6" y="11.5" width="8" height="5" rx="1" stroke="#fff" stroke-width="1.6"/></svg>
+    <span class="btn-t" data-mshort="Печать">Печать схем (А5)</span>
+  </button>
+  </nav>
+</header>
+
+<main class="wrap no-print">
+  <aside class="left">
+    <section class="card">
+      <div class="order-name">
+        <input id="orderName" type="text" placeholder="Название заказа" aria-label="Название заказа">
+      </div>
+      <div class="order-add">
+        <input id="orderDate" type="date" aria-label="Дата заказа" title="Дата заказа">
+        <div class="seg" id="addKind" role="group" aria-label="Что добавить">
+          <button type="button" data-kind="window" class="on" onclick="setAddKind('window')">Окно</button>
+          <button type="button" data-kind="door" onclick="setAddKind('door')">Дверь</button>
+        </div>
+        <button class="btn primary" id="addItemBtn" type="button">+ Окно</button>
+      </div>
+    </section>
+
+    <section class="card" id="orderOpts"></section>
+
+    <div class="sec-head" style="padding:2px 2px 0">
+      <h2 class="sec-title">Окна заказа <span class="hint" id="itemsCount"></span></h2>
+    </div>
+    <div id="items"></div>
+  </aside>
+
+  <section class="right">
+    <div class="kpis" id="kpis"></div>
+    <section class="card" id="cut" aria-label="Раскрой плёнки"></section>
+    <div class="sec-head">
+      <h2 class="sec-title">Схемы окон</h2>
+      <button class="btn sm primary" type="button" onclick="sendToWork()" title="Сохранить заказ в истории заказов">В работу</button>
+    </div>
+    <div class="schemes" id="schemes"></div>
+    <section class="card" id="summary"></section>
+  </section>
+</main>
+
+<div class="modal no-print" id="historyModal" hidden role="dialog" aria-modal="true" aria-labelledby="histTitle">
+  <div class="modal-back" onclick="closeHistory()"></div>
+  <div class="modal-card">
+    <div class="hist-head">
+      <h2 id="histTitle" data-mshort="История">История заказов</h2>
+      <span class="hint" id="histCount"></span>
+      <div class="sp"></div>
+      <button class="btn sm ghost hist-close" type="button" onclick="closeHistory()" aria-label="Закрыть" title="Закрыть">✕</button>
+    </div>
+    <div class="hist-body">
+      <div class="hist-list" id="histList"></div>
+      <div class="hist-detail" id="histDetail"></div>
+    </div>
+  </div>
+</div>
+<div class="modal no-print" id="stockModal" hidden role="dialog" aria-modal="true" aria-labelledby="stockTitle">
+  <div class="modal-back" onclick="closeStock()"></div>
+  <div class="modal-card stock-card">
+    <div class="hist-head">
+      <h2 id="stockTitle" data-mshort="Склад">Склад комплектующих</h2>
+      <span class="hint" id="stockCount"></span>
+      <div class="sp"></div>
+      <button class="btn sm ghost hist-close" type="button" onclick="closeStock()" aria-label="Закрыть" title="Закрыть">✕</button>
+    </div>
+    <div class="stock-body" id="stockBody"></div>
+  </div>
+</div>
+<div class="modal no-print" id="reportModal" hidden role="dialog" aria-modal="true" aria-labelledby="reportTitle">
+  <div class="modal-back" onclick="closeReport()"></div>
+  <div class="modal-card report-card">
+    <div class="hist-head">
+      <h2 id="reportTitle" data-mshort="Отчёт">Отчёт по складу и заказам</h2>
+      <span class="hint" id="reportCount"></span>
+      <div class="sp"></div>
+      <button class="btn sm ghost hist-close" type="button" onclick="closeReport()" aria-label="Закрыть" title="Закрыть">✕</button>
+    </div>
+    <div class="report-body" id="reportBody"></div>
+  </div>
+</div>
+<div class="modal no-print" id="pricesModal" hidden role="dialog" aria-modal="true" aria-labelledby="pricesTitle">
+  <div class="modal-back" onclick="closePrices()"></div>
+  <div class="modal-card price-card">
+    <div class="hist-head">
+      <h2 id="pricesTitle" data-mshort="Цены">Цены и ставки</h2>
+      <span class="hint" id="pricesCount"></span>
+      <div class="sp"></div>
+      <button class="btn sm ghost hist-close" type="button" onclick="closePrices()" aria-label="Закрыть" title="Закрыть">✕</button>
+    </div>
+    <div class="price-body" id="pricesBody">
+      <div class="prices" id="prices"></div>
+    </div>
+    <div class="price-foot">
+      <button class="btn primary" id="pricesApply" type="button" onclick="applyPrices()" title="Сохранить цены и пересчитать заказ, отчёт и историю; приходы склада остаются по ценам закупки">Применить</button>
+    </div>
+  </div>
+</div>
+<div class="modal no-print" id="planModal" hidden role="dialog" aria-modal="true" aria-labelledby="planTitle">
+  <div class="modal-back" onclick="closePlan()"></div>
+  <div class="modal-card plan-card">
+    <div class="hist-head">
+      <h2 id="planTitle" data-mshort="План">План продаж</h2>
+      <span class="hint" id="planCount"></span>
+      <div class="sp"></div>
+      <button class="btn sm ghost hist-close" type="button" onclick="closePlan()" aria-label="Закрыть" title="Закрыть">✕</button>
+    </div>
+    <div class="price-body" id="planBody">
+      <div class="prices" id="plan"></div>
+    </div>
+    <div class="price-foot">
+      <button class="btn primary" id="planApply" type="button" onclick="applyPlan()" title="Сохранить план продаж">Применить</button>
+    </div>
+  </div>
+</div>
+<div class="modal no-print" id="backupModal" hidden role="dialog" aria-modal="true" aria-labelledby="backupTitle">
+  <div class="modal-back" onclick="closeBackup()"></div>
+  <div class="modal-card backup-card">
+    <div class="hist-head">
+      <h2 id="backupTitle" data-mshort="Данные">Данные и приложение</h2>
+      <span class="hint" id="backupCount"></span>
+      <div class="sp"></div>
+      <button class="btn sm ghost hist-close" type="button" onclick="closeBackup()" aria-label="Закрыть" title="Закрыть">✕</button>
+    </div>
+    <div class="backup-body" id="backupBody"></div>
+  </div>
+</div>
+<div class="toast no-print" id="toast" role="status" aria-live="polite"></div>
+
+<div id="printArea"></div>
+<script src="app.js?v=26"></script>
+</body>
+</html>

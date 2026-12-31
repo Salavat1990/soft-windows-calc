@@ -1,0 +1,19 @@
+{
+  "name": "Калькулятор мягких окон — заказ, схемы, смета",
+  "short_name": "Мягкие окна",
+  "description": "Расчёт мягких ПВХ-окон: заказ, схемы, смета, печать А5, история, склад и план продаж",
+  "lang": "ru",
+  "dir": "ltr",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#F2F5F8",
+  "theme_color": "#0F766E",
+  "categories": ["business", "productivity", "utilities"],
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
